@@ -1,0 +1,72 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Copy web app into Android project
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Rename APK
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/ClinicPulse-test-${{ github.run_number }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClinicPulse-test-${{ github.run_number }}
+          path: dist/*.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: test-build-${{ github.run_number }}
+          name: Clinic Pulse test build ${{ github.run_number }}
+          prerelease: true
+          files: dist/*.apk
+          body: |
+            Test build of the Clinic Pulse prototype (debug-signed, not for Play Store).
+
+            Install: download the APK on an Android phone (Android 8 or newer), open it, and allow "Install unknown apps" when asked.
+            Sample license key: CP-D03-L02-2027-N6FM
+
+            Known limits of this test build:
+            - License keys are checked on the phone only; one-key-one-clinic needs the licence server.
+            - Barcode scanning is simulated or typed (a USB/Bluetooth scanner works); camera scanning is not in yet.
+            - SMS and WhatsApp messages open in WhatsApp for you to send; automatic sending needs a paid provider.
+            - Data is saved on the phone only; there is no cloud sync between branches yet.

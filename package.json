@@ -1,0 +1,20 @@
+{
+  "name": "clinic-pulse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Clinic Pulse by Power Pulse Group - The Heartbeat of Your Clinic",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:assets": "capacitor-assets generate --android --iconBackgroundColor '#14B8A6' --splashBackgroundColor '#F0F9FF' --splashBackgroundColorDark '#0A2540'",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "9.1.0"
+  }
+}

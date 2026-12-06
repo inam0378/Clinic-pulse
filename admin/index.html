@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic Pulse Keys</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: an internal licensing console for Power Pulse Group
+   IDEA   a key-cutting desk: set the limits, cut one key, log it in the register
+   PICTURE the freshly generated key, large, as a printed licence card
+   COLOUR navy #0A2540 band, teal #14B8A6 actions, white panels on #F0F9FF
+   TYPE   Plus Jakarta Sans throughout, keys in tabular mono-like spacing
+   LAYOUT laptop: form + key card left, register right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#F0F9FF,#06182B);--card:light-dark(#fff,#0D2741);--ink:light-dark(#0F172A,#E2E8F0);--mute:light-dark(#64748B,#94A3B8);--line:light-dark(#E2E8F0,#1E3A55);--teal:#14B8A6;--teal2:#0E7490;--navy:#0A2540}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.top{background:linear-gradient(160deg,#0A2540,#0B4A63 60%,#14B8A6 140%);color:#fff;padding:28px max(16px,5vw) 70px}
+.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em}
+.top p{margin:4px 0 0;color:#CCFBF1}
+.grid{max-width:1240px;margin:-48px auto 40px;padding:0 max(16px,5vw);display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border-radius:20px;box-shadow:0 10px 30px -18px #0a254055;padding:20px}
+h2{margin:0 0 12px;font-size:18px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.inp{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.inp:focus{outline:3px solid #14B8A655;border-color:var(--teal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;height:50px}
+.step button{width:48px;height:100%;border:0;background:none;font-size:22px;cursor:pointer;color:var(--teal2)}
+.step output{flex:1;text-align:center;font-weight:800;font-size:20px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:14px}
+.seg button.on{background:var(--teal);border-color:var(--teal);color:#042f2e}
+.btn{width:100%;height:54px;border:0;border-radius:16px;background:linear-gradient(135deg,#14B8A6,#0E7490);color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin-top:18px}
+.btn:focus-visible,.seg button:focus-visible,.step button:focus-visible,.sm:focus-visible{outline:3px solid #14B8A688;outline-offset:2px}
+.keycard{margin-top:16px;border-radius:20px;padding:20px;background:linear-gradient(135deg,#0A2540,#0E4F66);color:#fff;position:relative;overflow:hidden}
+.keycard .k{font-size:clamp(20px,3.2vw,26px);font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums;margin:8px 0;overflow-wrap:anywhere}
+.keycard .m{display:flex;gap:16px;flex-wrap:wrap;color:#CCFBF1;font-size:14px}
+.keycard svg{position:absolute;right:-30px;bottom:-30px;opacity:.12}
+.sm{height:40px;border-radius:12px;border:1.5px solid #ffffff88;background:none;color:#fff;padding:0 14px;font-weight:600;cursor:pointer;margin-top:10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:600;padding:8px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.key{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.c-new{background:#CCFBF1;color:#0F766E}.c-rev{background:#FEE2E2;color:#B91C1C}
+.act{border:1.5px solid var(--line);background:none;border-radius:10px;height:36px;padding:0 10px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+.acts{display:flex;flex-direction:column;gap:6px}.acts .act{width:100%}
+@media(max-width:600px){.acts{flex-direction:row;justify-content:flex-end}.acts .act{width:auto}}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.warn{background:light-dark(#FEF3C7,#3B2A06);color:light-dark(#92400E,#FCD34D);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0A2540;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;display:none}
+.empty{color:var(--mute);text-align:center;padding:24px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="24" fill="#14B8A6"/><path d="M42 22h16a3 3 0 0 1 3 3v14h14a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H61v14a3 3 0 0 1-3 3H42a3 3 0 0 1-3-3V61H25a3 3 0 0 1-3-3V42a3 3 0 0 1 3-3h14V25a3 3 0 0 1 3-3z" fill="#fff"/><path d="M2 50h30l5-7 5 8 6-21 7 36 5-16 4 0h34" fill="none" stroke="#0E7490" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h1>Clinic Pulse license keys</h1><p>Power Pulse Group only. Create one key per client clinic.</p></div></div></header>
+<main class="grid">
+<section class="card">
+<h2>New key</h2>
+<form id="f">
+<label for="cl">Client clinic name</label><input id="cl" class="inp" required placeholder="City Care Clinic" autocomplete="off">
+<label for="ph">Client phone</label><input id="ph" class="inp" inputmode="tel" placeholder="0300 0000000" autocomplete="off">
+<div class="two">
+<div><label>Doctors</label><div class="step"><button type="button" data-s="d" data-v="-1" aria-label="Fewer doctors">−</button><output id="dv">3</output><button type="button" data-s="d" data-v="1" aria-label="More doctors">+</button></div></div>
+<div><label>Branches</label><div class="step"><button type="button" data-s="l" data-v="-1" aria-label="Fewer branches">−</button><output id="lv">1</output><button type="button" data-s="l" data-v="1" aria-label="More branches">+</button></div></div>
+</div>
+<label>Valid for</label><div class="seg" id="vs"><button type="button" data-y="1" class="on">1 year</button><button type="button" data-y="2">2 years</button><button type="button" data-y="L">Lifetime</button></div>
+<button class="btn">Generate key</button>
+</form>
+<div id="out"></div>
+<p class="warn">In this preview, keys are checked inside the app only. To make each key work for one clinic only, and to cancel keys, the real version needs your licence server.</p>
+</section>
+<section class="card">
+<h2 id="rh">Issued keys</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Client</th><th>Key</th><th>Limits</th><th>Valid till</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">The first two rows are sample data. Issued keys are saved in this browser.</p>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const ck=(d,l,y)=>{let h=2166136261;for(const c of `CP|${d}|${l}|${y}|PPG-2026`){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase().padStart(4,'0').slice(-4)};
+const pad=x=>String(x).padStart(2,'0');
+const mk=(d,l,y)=>`CP-D${pad(d)}-L${pad(l)}-${y}-${ck(pad(d),pad(l),String(y))}`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let keys;try{keys=JSON.parse(localStorage.getItem('cp-keys-v1'))}catch(e){}
+if(!Array.isArray(keys))keys=[{client:'Ayesha Family Clinic',phone:'0300 1234567',d:3,l:2,y:'2027',key:mk(3,2,'2027'),at:'2026-12-01',rev:false},{client:'Shifa Kids Clinic',phone:'0321 7654321',d:1,l:1,y:'LIFE',key:mk(1,1,'LIFE'),at:'2026-11-18',rev:false}];
+const save=()=>{try{localStorage.setItem('cp-keys-v1',JSON.stringify(keys))}catch(e){}};
+const st={d:3,l:1,v:'1'};
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2200)};
+const copy=k=>{try{navigator.clipboard.writeText(k).then(()=>toast('Key copied'),()=>toast('Select the key and copy it'))}catch(e){toast('Select the key and copy it')}};
+const till=y=>y==='LIFE'?'Lifetime':`31 Dec ${y}`;
+const draw=()=>{document.getElementById('dv').textContent=st.d;document.getElementById('lv').textContent=st.l;
+document.querySelectorAll('#vs button').forEach(b=>b.classList.toggle('on',b.dataset.y===st.v));
+document.getElementById('rh').textContent=`Issued keys · ${keys.length}`;
+document.getElementById('tb').innerHTML=keys.length?keys.map((k,i)=>`<tr><td data-l="Client"><b>${esc(k.client)}</b><br><span style="color:var(--mute);font-size:13px">${esc(k.phone)}</span></td><td data-l="Key" class="key">${esc(k.key)}</td><td data-l="Limits" style="white-space:nowrap">${k.d} doctor${k.d>1?"s":""}<br>${k.l} branch${k.l>1?"es":""}</td><td data-l="Valid till" style="white-space:nowrap">${till(k.y)}</td><td data-l="Status"><span class="chip ${k.rev?'c-rev':'c-new'}">${k.rev?'Cancelled':'Active'}</span></td><td data-l="" class="acts"><button class="act" data-c="${i}">Copy</button><button class="act" data-r="${i}">${k.rev?'Restore':'Cancel'}</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No keys yet</td></tr>'};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.s){st[b.dataset.s]=Math.max(1,Math.min(99,st[b.dataset.s]+ +b.dataset.v));draw()}
+if(b.dataset.y){st.v=b.dataset.y;draw()}
+if(b.dataset.c!=null)copy(keys[+b.dataset.c].key);
+if(b.dataset.r!=null){const k=keys[+b.dataset.r];k.rev=!k.rev;save();draw();toast(k.rev?'Key marked cancelled':'Key restored')}
+if(b.id==='cp')copy(b.dataset.k)});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const client=document.getElementById('cl').value.trim();if(!client)return;
+const now=new Date();const y=st.v==='L'?'LIFE':String(now.getFullYear()+ +st.v);const key=mk(st.d,st.l,y);
+keys.unshift({client,phone:document.getElementById('ph').value.trim(),d:st.d,l:st.l,y,key,at:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,rev:false});save();draw();
+document.getElementById('out').innerHTML=`<div class="keycard"><svg width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg><div style="font-size:14px;color:#CCFBF1">License key for ${esc(client)}</div><div class="k">${key}</div><div class="m"><span>${st.d} doctor${st.d>1?'s':''}</span><span>${st.l} branch${st.l>1?'es':''}</span><span>${till(y)}</span></div><button class="sm" id="cp" data-k="${key}">Copy key</button></div>`;
+document.getElementById('f').reset();toast('Key generated')});
+draw();
+}
+</script>
+</body>
+</html>

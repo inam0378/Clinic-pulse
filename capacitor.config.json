@@ -1,0 +1,8 @@
+{
+  "appId": "com.powerpulse.clinicpulse",
+  "appName": "Clinic Pulse",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#F0F9FF"
+  }
+}
