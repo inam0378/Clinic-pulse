@@ -14,7 +14,7 @@ Every push to `main` builds a debug APK and attaches it to a new pre-release und
 - `www/` – the app (single HTML file, fonts bundled for offline use)
 - `android/` – Capacitor Android project
 - `assets/` – app icon and splash source images
-- `admin/` – Power Pulse license key generator (internal, not part of the app)
+
 
 ## Build locally
 
