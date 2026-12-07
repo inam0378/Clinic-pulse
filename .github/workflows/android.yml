@@ -15,6 +15,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_RELEASE_KEY: ${{ secrets.CP_KEYSTORE_B64 != '' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -47,6 +49,19 @@ jobs:
           mkdir -p dist
           cp android/app/build/outputs/apk/debug/app-debug.apk "dist/ClinicPulse-test-${{ github.run_number }}.apk"
 
+      - name: Build Play Store release (only when signing secrets are set)
+        env:
+          CP_KEYSTORE_B64: ${{ secrets.CP_KEYSTORE_B64 }}
+          CP_STORE_PASSWORD: ${{ secrets.CP_STORE_PASSWORD }}
+          CP_KEY_ALIAS: ${{ secrets.CP_KEY_ALIAS }}
+          CP_KEY_PASSWORD: ${{ secrets.CP_KEY_PASSWORD }}
+        if: env.HAS_RELEASE_KEY == 'true'
+        run: |
+          echo "$CP_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          export CP_KEYSTORE="$RUNNER_TEMP/release.jks"
+          cd android && ./gradlew bundleRelease assembleRelease --no-daemon
+          cp app/build/outputs/bundle/release/app-release.aab "../dist/ClinicPulse-${{ github.run_number }}.aab"
+
       - uses: actions/upload-artifact@v4
         with:
           name: ClinicPulse-test-${{ github.run_number }}
@@ -58,9 +73,10 @@ jobs:
           tag_name: test-build-${{ github.run_number }}
           name: Clinic Pulse test build ${{ github.run_number }}
           prerelease: true
-          files: dist/*.apk
+          files: dist/*
           body: |
-            Test build of the Clinic Pulse prototype (debug-signed, not for Play Store).
+            Test build of Clinic Pulse. Signed with a fixed test key, so from build 6 onward each new build installs over the old one and keeps your data.
+            Builds 1 to 5 used a different key: uninstall them once before installing build 6.
 
             Install: download the APK on an Android phone (Android 8 or newer), open it, and allow "Install unknown apps" when asked.
             Sample license key: CP-D03-L02-2027-N6FM
@@ -69,4 +85,4 @@ jobs:
             - License keys are checked on the phone only; one-key-one-clinic needs the licence server.
             - Barcode scanning is simulated or typed (a USB/Bluetooth scanner works); camera scanning is not in yet.
             - SMS and WhatsApp messages open in WhatsApp for you to send; automatic sending needs a paid provider.
-            - Data is saved on the phone only; there is no cloud sync between branches yet.
+            - Data is saved on the phone only; there is no cloud sync between branches yet. Use Profile > Backup to save a backup file to Google Drive.
